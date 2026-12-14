@@ -1,0 +1,9 @@
+{
+    "max_words": 10000,
+    "max_len": 50,
+    "labels": [
+        "negative",
+        "neutral",
+        "positive"
+    ]
+}
