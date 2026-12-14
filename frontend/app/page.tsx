@@ -3,7 +3,8 @@
 
 import { useState } from "react";
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
 const palette: Record<string, string> = {
   positive: "#e9a6c1",
@@ -685,6 +686,7 @@ export default function Home() {
         </div>
       </section>
 
+
 {/* Project Resources */}
 <section
   id="resources"
@@ -707,45 +709,64 @@ export default function Home() {
   </div>
 
   <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
     {[
       {
         icon: "⌘",
         title: "GitHub Repository",
         description: "Explore the source code and implementation.",
         label: "Repository",
+        href: "https://github.com/nabeellha/-AirlineSense",
+        links: [],
       },
       {
         icon: "✿",
         title: "Dataset",
         description: "Explore the Twitter US Airline Sentiment dataset.",
         label: "Dataset",
+        href: "https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment",
+        links: [],
       },
       {
         icon: "▤",
         title: "Project Report",
         description: "Read about the methodology, experiments and results.",
         label: "Documentation",
+        href: "https://docs.google.com/document/d/1vzNd4vZb_XgFMAV83afL4cm6NKXcioCF/edit?usp=sharing",
+        links: [],
       },
       {
-  icon: "✧",
-  title: "Model Weights",
-  description: "Access the trained Simple RNN and LSTM model files.",
-  label: "RNN & LSTM Models",
-},
+        icon: "✧",
+        title: "Model Weights",
+        description: "Download the trained Simple RNN and LSTM model files.",
+        label: "Trained Models",
+        href: "",
+        links: [
+          {
+            label: "RNN Weights",
+            href: "https://drive.google.com/file/d/1eVHOgpgZwlTNRkBXakj7BzV4mDEaAFt-/view?usp=sharing",
+          },
+          {
+            label: "LSTM Weights",
+            href: "https://drive.google.com/file/d/1ev_WLakUK_8q2oi3QGelgfUIabBnpAUL/view?usp=sharing",
+          },
+        ],
+      },
       {
         icon: "▷",
         title: "Video Demonstration",
         description: "Watch the project walkthrough and model demonstration.",
         label: "YouTube",
+        href: "https://youtu.be/UB6LAtes8b8",
+        links: [],
       },
       {
         icon: "♡",
         title: "LinkedIn",
         description: "Discover the project announcement and updates.",
         label: "Project post",
+        href: "https://lnkd.in/p/dYZRE9sM",
+        links: [],
       },
-      
     ].map((item) => (
       <div
         key={item.title}
@@ -763,25 +784,37 @@ export default function Home() {
           {item.description}
         </p>
 
-        <div className="mt-5 flex items-center justify-between border-t border-[#bd87a9]/20 pt-4">
-          <span className="text-[10px] uppercase tracking-[.2em] text-[#c995b1]">
-            {item.label}
-          </span>
-
-          <span className="text-lg text-[#d99ab9]">
-            ↗
-          </span>
-        </div>
-
-        <p className="mt-3 text-[9px] uppercase tracking-widest text-[#88778c]">
-          Link coming soon
-        </p>
+        {item.links.length > 0 ? (
+          <div className="mt-5 flex flex-wrap gap-3 border-t border-[#bd87a9]/20 pt-4">
+            {item.links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[10px] uppercase tracking-widest text-[#c995b1] transition hover:text-pink-300"
+              >
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
+        ) : (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 flex items-center justify-between border-t border-[#bd87a9]/20 pt-4 text-[10px] uppercase tracking-[.2em] text-[#c995b1] transition hover:text-pink-300"
+          >
+            <span>{item.label}</span>
+            <span className="text-lg">↗</span>
+          </a>
+        )}
       </div>
     ))}
   </div>
 </section>
 
-
+      
       {/* Footer */}
       <footer className="relative z-10 border-t border-[#bd87a9]/20 bg-[#090b18]/80 px-6 py-12">
         <div className="mx-auto max-w-6xl">
